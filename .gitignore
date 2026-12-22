@@ -41,3 +41,10 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+
+
+.cardvault-updates/
+Install-CardVault-Phase*.ps1
+CardVault-Phase*.json
+CardVault-PaddleModels-v5.zip

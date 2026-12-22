@@ -17,6 +17,8 @@ class CardSideTile extends StatelessWidget {
     required this.imagePath,
     required this.onScanTap,
     this.onRemoveTap,
+    this.onCropTap,
+    this.qualityHint,
     this.isDisabled = false,
   });
 
@@ -27,7 +29,9 @@ class CardSideTile extends StatelessWidget {
   final String? imagePath;
   final VoidCallback onScanTap;
   final VoidCallback? onRemoveTap;
+  final VoidCallback? onCropTap;
   final bool isDisabled;
+  final String? qualityHint;
 
   @override
   Widget build(BuildContext context) {
@@ -148,10 +152,42 @@ class CardSideTile extends StatelessWidget {
               ],
             ],
           ),
+          if (hasImage && qualityHint != null) ...[
+            const SizedBox(height: 8),
+            Text(
+              qualityHint!,
+              style: const TextStyle(fontSize: 11.5, color: AppColors.warning),
+            ),
+          ],
           const SizedBox(height: 10),
           if (hasImage)
             InkWell(
-              onTap: isDisabled ? null : onScanTap,
+              onTap: isDisabled ? null : () => showDialog<void>(
+                context: context,
+                builder: (context) => Dialog(
+                  child: Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Text('Confirm all card text is visible'),
+                        const SizedBox(height: 10),
+                        SizedBox(
+                          height: MediaQuery.sizeOf(context).height * 0.42,
+                          child: InteractiveViewer(
+                            maxScale: 5,
+                            child: Image.file(File(imagePath!), fit: BoxFit.contain),
+                          ),
+                        ),
+                        TextButton(
+                          onPressed: () => Navigator.of(context).pop(),
+                          child: const Text('Close'),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
               borderRadius: BorderRadius.circular(8),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(8),
@@ -165,7 +201,7 @@ class CardSideTile extends StatelessWidget {
                   ),
                   child: Image.file(
                     File(imagePath!),
-                    fit: BoxFit.cover,
+                    fit: BoxFit.contain,
                     errorBuilder: (context, error, stackTrace) => const Center(
                       child: Icon(
                         Icons.broken_image_outlined,
@@ -229,6 +265,17 @@ class CardSideTile extends StatelessWidget {
                 ),
               ),
             ),
+          if (hasImage && onCropTap != null) ...[
+            const SizedBox(height: 6),
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton.icon(
+                onPressed: isDisabled ? null : onCropTap,
+                icon: const Icon(Icons.crop, size: 17),
+                label: const Text('Crop card'),
+              ),
+            ),
+          ],
         ],
       ),
     );

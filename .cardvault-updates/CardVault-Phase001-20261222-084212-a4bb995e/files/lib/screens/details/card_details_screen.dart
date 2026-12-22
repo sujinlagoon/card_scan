@@ -1,0 +1,296 @@
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+import '../../controllers/scanner_controller.dart';
+import '../../core/constants/app_colors.dart';
+import '../../core/constants/app_strings.dart';
+import '../../widgets/custom_app_bar.dart';
+import '../../widgets/custom_button.dart';
+import 'widgets/extracted_field_tile.dart';
+import 'widgets/raw_text_accordion.dart';
+
+/// Displays parsed business card fields for offline verification, editing,
+/// and 1-tap clipboard copying.
+class CardDetailsScreen extends GetView<ScannerController> {
+  const CardDetailsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      appBar: CustomAppBar(
+        title: AppStrings.detailsScreenTitle,
+        showBackButton: true,
+        onBackPressed: () => Get.back(),
+        actions: <Widget>[
+          TextButton.icon(
+            onPressed: controller.copyAllSummary,
+            icon: const Icon(
+              Icons.copy_all_rounded,
+              size: 17,
+              color: AppColors.secondary,
+            ),
+            label: const Text(
+              AppStrings.copyAll,
+              style: TextStyle(
+                fontSize: 12.5,
+                fontWeight: FontWeight.w600,
+                color: AppColors.secondary,
+              ),
+            ),
+          ),
+        ],
+      ),
+      body: Column(
+        children: <Widget>[
+          Expanded(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  Obx(() {
+                    final card = controller.currentCard.value;
+                    final hasFront = card.frontImagePath != null &&
+                        card.frontImagePath!.isNotEmpty;
+                    final hasBack = card.backImagePath != null &&
+                        card.backImagePath!.isNotEmpty;
+
+                    return Container(
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: AppColors.surface,
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(color: AppColors.border),
+                      ),
+                      child: Row(
+                        children: <Widget>[
+                          if (hasFront)
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(6),
+                              child: SizedBox(
+                                width: 52,
+                                height: 34,
+                                child: Image.file(
+                                  File(card.frontImagePath!),
+                                  fit: BoxFit.cover,
+                                  errorBuilder: (_, __, ___) => const ColoredBox(
+                                    color: AppColors.surfaceMuted,
+                                    child: Icon(
+                                      Icons.credit_card_outlined,
+                                      size: 18,
+                                      color: AppColors.textMuted,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          if (hasBack) ...<Widget>[
+                            const SizedBox(width: 6),
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(6),
+                              child: SizedBox(
+                                width: 52,
+                                height: 34,
+                                child: Image.file(
+                                  File(card.backImagePath!),
+                                  fit: BoxFit.cover,
+                                  errorBuilder: (_, __, ___) => const ColoredBox(
+                                    color: AppColors.surfaceMuted,
+                                    child: Icon(
+                                      Icons.credit_card_outlined,
+                                      size: 18,
+                                      color: AppColors.textMuted,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                          if (hasFront || hasBack) const SizedBox(width: 10),
+                          const Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisSize: MainAxisSize.min,
+                              children: <Widget>[
+                                Text(
+                                  AppStrings.detailsHeaderTitle,
+                                  style: TextStyle(
+                                    fontSize: 13.5,
+                                    fontWeight: FontWeight.w600,
+                                    color: AppColors.textPrimary,
+                                  ),
+                                ),
+                                SizedBox(height: 2),
+                                Text(
+                                  AppStrings.detailsHeaderSubtitle,
+                                  style: TextStyle(
+                                    fontSize: 11.5,
+                                    color: AppColors.textMuted,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                  }),
+                  const SizedBox(height: 10),
+                  Container(
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      color: AppColors.surface,
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: AppColors.border),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: <Widget>[
+                        ExtractedFieldTile(
+                          label: AppStrings.fullNameLabel,
+                          controller: controller.fullNameController,
+                          icon: Icons.person_outline_rounded,
+                          onChanged: (_) =>
+                              controller.syncModelFromControllers(),
+                          onCopyTap: () => controller.copyField(
+                            AppStrings.fullNameLabel,
+                            controller.fullNameController.text,
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        ExtractedFieldTile(
+                          label: AppStrings.designationLabel,
+                          controller: controller.designationController,
+                          icon: Icons.work_outline_rounded,
+                          onChanged: (_) =>
+                              controller.syncModelFromControllers(),
+                          onCopyTap: () => controller.copyField(
+                            AppStrings.designationLabel,
+                            controller.designationController.text,
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        ExtractedFieldTile(
+                          label: AppStrings.companyLabel,
+                          controller: controller.companyNameController,
+                          icon: Icons.business_outlined,
+                          onChanged: (_) =>
+                              controller.syncModelFromControllers(),
+                          onCopyTap: () => controller.copyField(
+                            AppStrings.companyLabel,
+                            controller.companyNameController.text,
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        ExtractedFieldTile(
+                          label: AppStrings.primaryPhoneLabel,
+                          controller: controller.primaryPhoneController,
+                          icon: Icons.phone_outlined,
+                          keyboardType: TextInputType.phone,
+                          onChanged: (_) =>
+                              controller.syncModelFromControllers(),
+                          onCopyTap: () => controller.copyField(
+                            AppStrings.primaryPhoneLabel,
+                            controller.primaryPhoneController.text,
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        ExtractedFieldTile(
+                          label: AppStrings.secondaryPhoneLabel,
+                          controller: controller.secondaryPhoneController,
+                          icon: Icons.phone_in_talk_outlined,
+                          keyboardType: TextInputType.phone,
+                          onChanged: (_) =>
+                              controller.syncModelFromControllers(),
+                          onCopyTap: () => controller.copyField(
+                            AppStrings.secondaryPhoneLabel,
+                            controller.secondaryPhoneController.text,
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        ExtractedFieldTile(
+                          label: AppStrings.emailLabel,
+                          controller: controller.emailController,
+                          icon: Icons.mail_outline_rounded,
+                          keyboardType: TextInputType.emailAddress,
+                          onChanged: (_) =>
+                              controller.syncModelFromControllers(),
+                          onCopyTap: () => controller.copyField(
+                            AppStrings.emailLabel,
+                            controller.emailController.text,
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        ExtractedFieldTile(
+                          label: AppStrings.websiteLabel,
+                          controller: controller.websiteController,
+                          icon: Icons.language_rounded,
+                          keyboardType: TextInputType.url,
+                          onChanged: (_) =>
+                              controller.syncModelFromControllers(),
+                          onCopyTap: () => controller.copyField(
+                            AppStrings.websiteLabel,
+                            controller.websiteController.text,
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        ExtractedFieldTile(
+                          label: AppStrings.addressLabel,
+                          controller: controller.addressController,
+                          icon: Icons.location_on_outlined,
+                          keyboardType: TextInputType.streetAddress,
+                          textInputAction: TextInputAction.newline,
+                          maxLines: 2,
+                          onChanged: (_) =>
+                              controller.syncModelFromControllers(),
+                          onCopyTap: () => controller.copyField(
+                            AppStrings.addressLabel,
+                            controller.addressController.text,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Obx(
+                    () => RawTextAccordion(
+                      rawText: controller.currentCard.value.rawText,
+                      isExpanded: controller.isRawTextExpanded.value,
+                      onToggleTap: controller.toggleRawTextExpanded,
+                      onCopyRawTap: () => controller.copyField(
+                        AppStrings.rawTextTitle,
+                        controller.currentCard.value.rawText,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          Container(
+            decoration: const BoxDecoration(
+              color: AppColors.surface,
+              border: Border(
+                top: BorderSide(color: AppColors.border, width: 1),
+              ),
+            ),
+            child: SafeArea(
+              top: false,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+                child: CustomButton(
+                  label: AppStrings.doneScanNext,
+                  icon: Icons.check_circle_outline_rounded,
+                  onPressed: controller.doneAndScanNext,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

@@ -38,6 +38,8 @@ dependencies:
   get: ^4.7.3
   cunning_document_scanner: ^3.1.0
   google_mlkit_text_recognition: ^0.16.0
+  image_picker: 
+  image: 
 
 dev_dependencies:
   flutter_test:

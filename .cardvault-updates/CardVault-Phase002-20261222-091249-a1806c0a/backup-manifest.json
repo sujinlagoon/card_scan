@@ -1,0 +1,61 @@
+﻿{
+    "updateId":  "CardVault-Phase002",
+    "projectRoot":  "D:\\Projects\\card_scanner",
+    "createdAt":  "2026-12-22T09:12:50.6699862+05:30",
+    "entries":  [
+                    {
+                        "path":  "lib/controllers/scanner_controller.dart",
+                        "action":  "UPDATE",
+                        "previousSha256":  "6a3d9b2e95c14b6e3b244fa4f57f036ba19229ebf1d418c4b38cbfb41e25bbfa",
+                        "installedSha256":  "95e1d42d1a52625135345357b30bfb7e56969d19b4655b5b04833505fc2088f2"
+                    },
+                    {
+                        "path":  "lib/core/services/card_image_preprocessor.dart",
+                        "action":  "UPDATE",
+                        "previousSha256":  "6b08a36f1693d594f76f0ad07e4f5324bf4f5abac2f6d4eca364380eef3b3bc3",
+                        "installedSha256":  "31ac210557044dca98e6ae6bc89dc81885e89f67ad1f64ba4c1f1fc3f03fe072"
+                    },
+                    {
+                        "path":  "lib/core/services/ocr_service.dart",
+                        "action":  "UPDATE",
+                        "previousSha256":  "e1b9cb6883e50d4bbb9f93ad2180fd0057e6ab0669dd68496ec5d2649120e7a6",
+                        "installedSha256":  "1c269d85619c4c9ca77fa779e0419c9d9fd3aa13a40fa3b6512bd809ea74edc0"
+                    },
+                    {
+                        "path":  "lib/core/services/ocr_text_recovery.dart",
+                        "action":  "ADD",
+                        "previousSha256":  null,
+                        "installedSha256":  "e82756b1a17ba9afae5d51d283f68cfbb386c1ca939830ce42aae09fcfa5eda9"
+                    },
+                    {
+                        "path":  "lib/screens/details/card_details_screen.dart",
+                        "action":  "UPDATE",
+                        "previousSha256":  "3974efa0117fd99fb5eace8b927d4d7bfd672d3a63e05b284bce97aef2cca4cf",
+                        "installedSha256":  "afff9aa63c6d0871bd394294ba514ce832f34315d66bdcc931a756a7e6854bfb"
+                    },
+                    {
+                        "path":  "lib/screens/scanner/card_crop_editor.dart",
+                        "action":  "ADD",
+                        "previousSha256":  null,
+                        "installedSha256":  "4b1fc00e241c618dce8d84616336343032c16db9ad7c36354ecf6d82adfff2f0"
+                    },
+                    {
+                        "path":  "lib/screens/scanner/scan_card_screen.dart",
+                        "action":  "UPDATE",
+                        "previousSha256":  "50158cfb59e58485cb77b29e1a71317a1a1fe741a39bfd4d49a88472c4dac69f",
+                        "installedSha256":  "843d3c955371e1db9ce3555db75fa7c2ea28b7301781605d4848d493fca9e685"
+                    },
+                    {
+                        "path":  "lib/screens/scanner/widgets/card_side_tile.dart",
+                        "action":  "UPDATE",
+                        "previousSha256":  "ee3e0faea8f72adfa4f5f4311cccc4567cacd3a19a2ca0455d2114e08bec4682",
+                        "installedSha256":  "cbdce494fd738ee9d8082e95386c25d50a169868a722d4ce19c646f2d56141bb"
+                    },
+                    {
+                        "path":  "test/ocr_recovery_test.dart",
+                        "action":  "ADD",
+                        "previousSha256":  null,
+                        "installedSha256":  "6d67082ba09e839687d47fb3b7e1713ba27fd0612cf5db6f0d7da7a1fbfa0776"
+                    }
+                ]
+}

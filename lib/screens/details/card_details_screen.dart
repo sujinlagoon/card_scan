@@ -75,7 +75,7 @@ class CardDetailsScreen extends GetView<ScannerController> {
                                 height: 34,
                                 child: Image.file(
                                   File(card.frontImagePath!),
-                                  fit: BoxFit.cover,
+                                  fit: BoxFit.contain,
                                   errorBuilder: (_, __, ___) => const ColoredBox(
                                     color: AppColors.surfaceMuted,
                                     child: Icon(
@@ -96,7 +96,7 @@ class CardDetailsScreen extends GetView<ScannerController> {
                                 height: 34,
                                 child: Image.file(
                                   File(card.backImagePath!),
-                                  fit: BoxFit.cover,
+                                  fit: BoxFit.contain,
                                   errorBuilder: (_, __, ___) => const ColoredBox(
                                     color: AppColors.surfaceMuted,
                                     child: Icon(
@@ -139,6 +139,162 @@ class CardDetailsScreen extends GetView<ScannerController> {
                     );
                   }),
                   const SizedBox(height: 10),
+                  Obx(() {
+                    final card = controller.currentCard.value;
+                    if (card.ocrEngineSummary.isEmpty) {
+                      return const SizedBox.shrink();
+                    }
+                    return Container(
+                      margin: const EdgeInsets.only(bottom: 10),
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: AppColors.surface,
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(color: AppColors.border),
+                      ),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Icon(Icons.document_scanner_outlined,
+                              size: 19, color: AppColors.secondary),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  card.ocrEngineSummary,
+                                  style: const TextStyle(
+                                    color: AppColors.textPrimary,
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 12.5,
+                                  ),
+                                ),
+                                if (card.ocrReviewFields.isNotEmpty) ...[
+                                  const SizedBox(height: 6),
+                                  Text(
+                                    'Engines disagree: ${card.ocrReviewFields.join(', ')}. '
+                                    'Verify these fields against the original card. '
+                                    'Compare both outputs under Raw Scanned Text.',
+                                    style: const TextStyle(
+                                      color: AppColors.textSecondary,
+                                      fontSize: 12.5,
+                                    ),
+                                  ),
+                                ],
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                  }),
+                  Obx(() {
+                    final card = controller.currentCard.value;
+                    final missing = <String>[
+                      if (card.fullName.isEmpty) 'name',
+                      if (card.companyName.isEmpty) 'company',
+                      if (card.primaryPhone.isEmpty && card.email.isEmpty) 'phone/email',
+                    ];
+                    final hasContact = card.primaryPhone.isNotEmpty ||
+                        card.email.isNotEmpty || card.website.isNotEmpty;
+                    if (card.rawText.isNotEmpty && missing.isEmpty) {
+                      return const SizedBox.shrink();
+                    }
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: Container(
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          color: AppColors.secondarySurface,
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Icon(Icons.info_outline, color: AppColors.secondary, size: 18),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    card.rawText.isEmpty
+                                        ? 'No text recognized. Crop closely or retake in good light.'
+                                        : !hasContact
+                                            ? 'Text was read, but no phone, email, or website was recognized. Crop the card tightly and try again.'
+                                            : 'Not detected: ${missing.join(', ')}. Check the original card; not every card contains every field.',
+                                    style: const TextStyle(color: AppColors.textSecondary, fontSize: 12.5),
+                                  ),
+                                  if (!hasContact) ...[
+                                    const SizedBox(height: 8),
+                                    Wrap(
+                                      spacing: 6,
+                                      children: [
+                                        OutlinedButton.icon(
+                                          onPressed: () => Get.back(),
+                                          icon: const Icon(Icons.crop, size: 16),
+                                          label: const Text('Crop / retake'),
+                                        ),
+                                        TextButton(
+                                          onPressed: () => showDialog<void>(
+                                            context: context,
+                                            builder: (dialogContext) => AlertDialog(
+                                              title: const Text('Raw scanned text'),
+                                              content: SingleChildScrollView(
+                                                child: SelectableText(card.rawText.isEmpty
+                                                    ? 'No raw text was captured.'
+                                                    : card.rawText),
+                                              ),
+                                              actions: [
+                                                TextButton(
+                                                  onPressed: card.rawText.isEmpty ? null : () =>
+                                                      controller.copyField('Raw text', card.rawText),
+                                                  child: const Text('Copy'),
+                                                ),
+                                                TextButton(
+                                                  onPressed: () => Navigator.of(dialogContext).pop(),
+                                                  child: const Text('Close'),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                          child: const Text('View OCR text'),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  }),
+                  Obx(() {
+                    final card = controller.currentCard.value;
+                    final title = card.designation.trim();
+                    if (title.isEmpty || card.rawText.isEmpty ||
+                        card.rawText.toLowerCase().replaceAll(RegExp(r'\s+'), ' ')
+                            .contains(title.toLowerCase().replaceAll(RegExp(r'\s+'), ' '))) {
+                      return const SizedBox.shrink();
+                    }
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: Container(
+                        padding: const EdgeInsets.all(10),
+                        decoration: BoxDecoration(
+                          color: AppColors.secondarySurface,
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: const Text(
+                          'The job title was normalized or edited. Verify it against the original card.',
+                          style: TextStyle(color: AppColors.textSecondary, fontSize: 12.5),
+                        ),
+                      ),
+                    );
+                  }),
                   Container(
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(

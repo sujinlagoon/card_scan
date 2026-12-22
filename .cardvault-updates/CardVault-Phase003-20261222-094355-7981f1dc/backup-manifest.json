@@ -1,0 +1,265 @@
+﻿{
+    "updateId":  "CardVault-Phase003",
+    "projectRoot":  "D:\\Projects\\card_scanner",
+    "createdAt":  "2026-12-22T09:43:56.4162887+05:30",
+    "entries":  [
+                    {
+                        "path":  "android/app/build.gradle",
+                        "action":  "UPDATE",
+                        "previousSha256":  "210794105ab74c1c3b636ec2c16229cf4ff85ad19d323d78001511504432a2f7",
+                        "installedSha256":  "77f6c0993ab344eab0e085fdf044bdf0abda9ca398e46ef63e67c89ebac1a958"
+                    },
+                    {
+                        "path":  "android/app/src/main/kotlin/com/example/card_scanner/MainActivity.kt",
+                        "action":  "UPDATE",
+                        "previousSha256":  "f13225b571cff8f313d4ac866db6d93434d2289b544502fc61b817f725df20d6",
+                        "installedSha256":  "02a973e74b94408738641782fb51046a34877d5aeeb89a33e5a4de252fe6169f"
+                    },
+                    {
+                        "path":  "android/app/src/main/kotlin/com/example/card_scanner/PaddleOcrBridge.kt",
+                        "action":  "ADD",
+                        "previousSha256":  null,
+                        "installedSha256":  "7b8a4f116d5f74eee589b15eaf44eb3b46385412ef6edb5e35098b5ab87a8383"
+                    },
+                    {
+                        "path":  "android/ppocr-sdk/.gitignore",
+                        "action":  "ADD",
+                        "previousSha256":  null,
+                        "installedSha256":  "2dd4a9b6dbeaa343dc4745489de700fa0ed4237c06e93796c88aa161ca2a3e0a"
+                    },
+                    {
+                        "path":  "android/ppocr-sdk/LICENSE",
+                        "action":  "ADD",
+                        "previousSha256":  null,
+                        "installedSha256":  "3840c5c0c61c294264d2dd77b8777be6ddd90121ef4e0e64abcd22edea581d6e"
+                    },
+                    {
+                        "path":  "android/ppocr-sdk/NOTICE.md",
+                        "action":  "ADD",
+                        "previousSha256":  null,
+                        "installedSha256":  "2bf75e1a10dcb648c2c0d892797d639faf37a7311c46599885b95d880efdc76a"
+                    },
+                    {
+                        "path":  "android/ppocr-sdk/build.gradle",
+                        "action":  "ADD",
+                        "previousSha256":  null,
+                        "installedSha256":  "4ae03ebc4a9b3641830e3372684100d68e42deec8f3e4e68ae7bfa398d6abb25"
+                    },
+                    {
+                        "path":  "android/ppocr-sdk/proguard-rules.pro",
+                        "action":  "ADD",
+                        "previousSha256":  null,
+                        "installedSha256":  "be3c0a028538d32dcac1700f722c151768e5f48aaafe1c01142447ff377debee"
+                    },
+                    {
+                        "path":  "android/ppocr-sdk/src/main/AndroidManifest.xml",
+                        "action":  "ADD",
+                        "previousSha256":  null,
+                        "installedSha256":  "8ef94a6aec2218c5fd02408d018f6d52602c0ef4473dd1c115c5c6964f1e63e1"
+                    },
+                    {
+                        "path":  "android/ppocr-sdk/src/main/java/com/paddle/ocr/EngineConfig.kt",
+                        "action":  "ADD",
+                        "previousSha256":  null,
+                        "installedSha256":  "886b7ef3dd4600ff92ff77c44643ce800e3f0da2d74de43112dbd79648ecdcda"
+                    },
+                    {
+                        "path":  "android/ppocr-sdk/src/main/java/com/paddle/ocr/PaddleOCR.kt",
+                        "action":  "ADD",
+                        "previousSha256":  null,
+                        "installedSha256":  "961945f4532b6339d20afa8415f8e6e289eeef20d2e142f67d37cc35b9310ede"
+                    },
+                    {
+                        "path":  "android/ppocr-sdk/src/main/java/com/paddle/ocr/PaddleOCRConfig.kt",
+                        "action":  "ADD",
+                        "previousSha256":  null,
+                        "installedSha256":  "ebe53f5f21e127857b7b947995a19b5baa966d996104daa5c36ac5c07affa7d5"
+                    },
+                    {
+                        "path":  "android/ppocr-sdk/src/main/java/com/paddle/ocr/engine/DetectionEngine.kt",
+                        "action":  "ADD",
+                        "previousSha256":  null,
+                        "installedSha256":  "b99dfce96cc2819e28a068e535fd096185b4abf41d1038079bf6836c8a1a985a"
+                    },
+                    {
+                        "path":  "android/ppocr-sdk/src/main/java/com/paddle/ocr/engine/OCREngine.kt",
+                        "action":  "ADD",
+                        "previousSha256":  null,
+                        "installedSha256":  "ad235c1c01522fa41729d58d5a9405ffaff3ad6f391e920cb6a942ef78256446"
+                    },
+                    {
+                        "path":  "android/ppocr-sdk/src/main/java/com/paddle/ocr/engine/OCREngineResult.kt",
+                        "action":  "ADD",
+                        "previousSha256":  null,
+                        "installedSha256":  "6f1b7853dfc5b2ba1a70cb1d77518a10bbff45d71f3a689105f675c4d3be9a7a"
+                    },
+                    {
+                        "path":  "android/ppocr-sdk/src/main/java/com/paddle/ocr/engine/ORTSessionManager.kt",
+                        "action":  "ADD",
+                        "previousSha256":  null,
+                        "installedSha256":  "edc1b780d5277bcef93d052f3f1bddcad49830dcfa0a3b13ae63e18300e6f394"
+                    },
+                    {
+                        "path":  "android/ppocr-sdk/src/main/java/com/paddle/ocr/engine/RecognitionEngine.kt",
+                        "action":  "ADD",
+                        "previousSha256":  null,
+                        "installedSha256":  "00e683a56ec2741a0daca0ff8f2ceb001ae690f30e03dc6118cd49828b747396"
+                    },
+                    {
+                        "path":  "android/ppocr-sdk/src/main/java/com/paddle/ocr/model/ModelConfig.kt",
+                        "action":  "ADD",
+                        "previousSha256":  null,
+                        "installedSha256":  "e64e9262839b9e4da57d00a5cfef7ab3f81dcb5be1b96f47c4067449f306ddf0"
+                    },
+                    {
+                        "path":  "android/ppocr-sdk/src/main/java/com/paddle/ocr/model/OCRBox.kt",
+                        "action":  "ADD",
+                        "previousSha256":  null,
+                        "installedSha256":  "4db761a2e541db9145ba9512c4a5e8719ee70b09e241616525afcbf61abbcbc9"
+                    },
+                    {
+                        "path":  "android/ppocr-sdk/src/main/java/com/paddle/ocr/model/OCRError.kt",
+                        "action":  "ADD",
+                        "previousSha256":  null,
+                        "installedSha256":  "e360a2aa3580692d6ef8d98c9a740260566d5731f5f20f3633feadd55337fe6e"
+                    },
+                    {
+                        "path":  "android/ppocr-sdk/src/main/java/com/paddle/ocr/model/OCRResult.kt",
+                        "action":  "ADD",
+                        "previousSha256":  null,
+                        "installedSha256":  "0f492da6f396886ad68c5d0dc09a853715e50e1c23cd9f4c1fbbde7eedbb5264"
+                    },
+                    {
+                        "path":  "android/ppocr-sdk/src/main/java/com/paddle/ocr/model/OCRRunResult.kt",
+                        "action":  "ADD",
+                        "previousSha256":  null,
+                        "installedSha256":  "ba90ee5a89fa3bba36e4325dd1ed1b18e90e6c10401eb00df29937bfadccbed4"
+                    },
+                    {
+                        "path":  "android/ppocr-sdk/src/main/java/com/paddle/ocr/postprocess/BoxSorter.kt",
+                        "action":  "ADD",
+                        "previousSha256":  null,
+                        "installedSha256":  "d298db1421a7a0250db3c76627f640c13cccd66e4c6960116286a3b2399f7ccc"
+                    },
+                    {
+                        "path":  "android/ppocr-sdk/src/main/java/com/paddle/ocr/postprocess/CTCDecoder.kt",
+                        "action":  "ADD",
+                        "previousSha256":  null,
+                        "installedSha256":  "ae5ee6c3bd3e5993e80f20f2e35e90c7b50801d0b84fd9caff74966af4337a1f"
+                    },
+                    {
+                        "path":  "android/ppocr-sdk/src/main/java/com/paddle/ocr/postprocess/DBPostProcessor.kt",
+                        "action":  "ADD",
+                        "previousSha256":  null,
+                        "installedSha256":  "53923f88a025a4810d009223a79d15e9e27200673f40722ff0f9e105d2b12276"
+                    },
+                    {
+                        "path":  "android/ppocr-sdk/src/main/java/com/paddle/ocr/postprocess/PolygonUnclip.kt",
+                        "action":  "ADD",
+                        "previousSha256":  null,
+                        "installedSha256":  "bc575aba1d0f7618473b87c64ca0a7d0219d3bbfe57f356fd2a51d1cc2703cdd"
+                    },
+                    {
+                        "path":  "android/ppocr-sdk/src/main/java/com/paddle/ocr/postprocess/QuadGeometry.kt",
+                        "action":  "ADD",
+                        "previousSha256":  null,
+                        "installedSha256":  "936674693f20b2120663fb33576a6ee9264c44b28e2a1e3a01dbab0d6023ded5"
+                    },
+                    {
+                        "path":  "android/ppocr-sdk/src/main/java/com/paddle/ocr/postprocess/QuadTextCrop.kt",
+                        "action":  "ADD",
+                        "previousSha256":  null,
+                        "installedSha256":  "49f8889430ca8aeda4ef5e90f8de4b0e695696de64fdd97d8ed7421d21198109"
+                    },
+                    {
+                        "path":  "android/ppocr-sdk/src/main/java/com/paddle/ocr/preprocess/DetPreprocessor.kt",
+                        "action":  "ADD",
+                        "previousSha256":  null,
+                        "installedSha256":  "9e16244a57d8d8be5aba3eff85c676d0b08282f396868fa244bf35dd572dcff8"
+                    },
+                    {
+                        "path":  "android/ppocr-sdk/src/main/java/com/paddle/ocr/preprocess/RecPreprocessor.kt",
+                        "action":  "ADD",
+                        "previousSha256":  null,
+                        "installedSha256":  "edf40bd7e4cec5411a92dda05291cff524794f00bf63615f82e184b54dee9fab"
+                    },
+                    {
+                        "path":  "android/ppocr-sdk/src/main/java/com/paddle/ocr/util/BitmapUtils.kt",
+                        "action":  "ADD",
+                        "previousSha256":  null,
+                        "installedSha256":  "66b5771266ad5166453b428d01ea707efcc56e076c7d4813347d672629e2330c"
+                    },
+                    {
+                        "path":  "android/ppocr-sdk/src/main/java/com/paddle/ocr/util/ImageUtils.kt",
+                        "action":  "ADD",
+                        "previousSha256":  null,
+                        "installedSha256":  "205fd17a1dcfacdbbc8f5bb76e059aba7c0fffecfaff443812a1960272ecfbbe"
+                    },
+                    {
+                        "path":  "android/ppocr-sdk/src/main/java/com/paddle/ocr/util/MathUtils.kt",
+                        "action":  "ADD",
+                        "previousSha256":  null,
+                        "installedSha256":  "7465d79388376ccbbd4c575d1c03fe4524877db79cf92e74d3c35d1b7e22efd8"
+                    },
+                    {
+                        "path":  "android/ppocr-sdk/src/main/java/com/paddle/ocr/util/OpenCVUtils.kt",
+                        "action":  "ADD",
+                        "previousSha256":  null,
+                        "installedSha256":  "ed3fd0918df9ccff85c6f2da3ea22a1cabe31d1cd68f11a3a3c1915a758bb5f5"
+                    },
+                    {
+                        "path":  "android/ppocr-sdk/src/main/java/com/paddle/ocr/util/YamlUtils.kt",
+                        "action":  "ADD",
+                        "previousSha256":  null,
+                        "installedSha256":  "d61f540ed2420dea704dc381d91eb5e154191817745a8ecb2f1e712d58938f1a"
+                    },
+                    {
+                        "path":  "android/settings.gradle",
+                        "action":  "UPDATE",
+                        "previousSha256":  "e2489c2a5946ef52d5c321edb08508b1f268b04de624632880fb9ea8d36db04e",
+                        "installedSha256":  "be060b52b61da2e4bc9f86479e0c8f52ff6c2b1d38038d62c167d720979a2ed4"
+                    },
+                    {
+                        "path":  "lib/core/services/ocr_engine_comparison.dart",
+                        "action":  "ADD",
+                        "previousSha256":  null,
+                        "installedSha256":  "5e5d63faacd301c469b6abc78afa1633e3d341b077d3def0d65e7c2422958e72"
+                    },
+                    {
+                        "path":  "lib/core/services/ocr_service.dart",
+                        "action":  "UPDATE",
+                        "previousSha256":  "1c269d85619c4c9ca77fa779e0419c9d9fd3aa13a40fa3b6512bd809ea74edc0",
+                        "installedSha256":  "c69f827d4f61ac25a73530b6dea44792ebcf39fe64c94342bb53811e09965410"
+                    },
+                    {
+                        "path":  "lib/core/services/paddle_ocr_service.dart",
+                        "action":  "ADD",
+                        "previousSha256":  null,
+                        "installedSha256":  "fb64e9496b988fea6333abbb7104ea64ece5829753b6d5eef27ba724e383d055"
+                    },
+                    {
+                        "path":  "lib/models/business_card_model.dart",
+                        "action":  "UPDATE",
+                        "previousSha256":  "61cde5b7a590c978c1bce5b19a8a9fb711ca35ede2770147291173565d0fc517",
+                        "installedSha256":  "9b030d614f4b2fef843da3fb99a3826f9b2ab0930619d5b5cfedb4a9a670fbe1"
+                    },
+                    {
+                        "path":  "lib/screens/details/card_details_screen.dart",
+                        "action":  "UPDATE",
+                        "previousSha256":  "afff9aa63c6d0871bd394294ba514ce832f34315d66bdcc931a756a7e6854bfb",
+                        "installedSha256":  "e22b6eede8e4a74d228365ddd036a0ba54b6e3b2e69a0d8185cd2f6e917df7c3"
+                    },
+                    {
+                        "path":  "test/ocr_engine_comparison_test.dart",
+                        "action":  "ADD",
+                        "previousSha256":  null,
+                        "installedSha256":  "1b91de6e09e86ffe25bffa64f6a25890596cc3933dd7b21d94b83f5c113ad022"
+                    },
+                    {
+                        "path":  "tools/Setup-CardVault-PaddleOCR.ps1",
+                        "action":  "ADD",
+                        "previousSha256":  null,
+                        "installedSha256":  "7812a8247d2f349ac8a63a67719cdb8a21e17312ddce8d33d35578a25f901e9b"
+                    }
+                ]
+}

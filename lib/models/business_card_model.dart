@@ -12,6 +12,8 @@ class BusinessCardModel {
     this.rawText = '',
     this.frontImagePath,
     this.backImagePath,
+    this.ocrEngineSummary = '',
+    this.ocrReviewFields = const [],
   });
 
   final String fullName;
@@ -25,6 +27,8 @@ class BusinessCardModel {
   final String rawText;
   final String? frontImagePath;
   final String? backImagePath;
+  final String ocrEngineSummary;
+  final List<String> ocrReviewFields;
 
   bool get hasAnyStructuredField =>
       fullName.isNotEmpty ||
@@ -48,6 +52,8 @@ class BusinessCardModel {
     String? rawText,
     String? frontImagePath,
     String? backImagePath,
+    String? ocrEngineSummary,
+    List<String>? ocrReviewFields,
   }) {
     return BusinessCardModel(
       fullName: fullName ?? this.fullName,
@@ -61,6 +67,8 @@ class BusinessCardModel {
       rawText: rawText ?? this.rawText,
       frontImagePath: frontImagePath ?? this.frontImagePath,
       backImagePath: backImagePath ?? this.backImagePath,
+      ocrEngineSummary: ocrEngineSummary ?? this.ocrEngineSummary,
+      ocrReviewFields: ocrReviewFields ?? this.ocrReviewFields,
     );
   }
 

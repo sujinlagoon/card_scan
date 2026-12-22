@@ -11,6 +11,7 @@ class ScanBottomBar extends StatelessWidget {
     required this.hasAnyImage,
     required this.canExtract,
     required this.isProcessing,
+    required this.isBusy,
     required this.onClearTap,
     required this.onExtractTap,
   });
@@ -18,6 +19,7 @@ class ScanBottomBar extends StatelessWidget {
   final bool hasAnyImage;
   final bool canExtract;
   final bool isProcessing;
+  final bool isBusy;
   final VoidCallback onClearTap;
   final VoidCallback onExtractTap;
 
@@ -42,7 +44,7 @@ class ScanBottomBar extends StatelessWidget {
                   child: CustomButton(
                     label: AppStrings.resetScan,
                     variant: CustomButtonVariant.outlined,
-                    onPressed: isProcessing ? null : onClearTap,
+                    onPressed: isBusy ? null : onClearTap,
                   ),
                 ),
                 const SizedBox(width: 10),

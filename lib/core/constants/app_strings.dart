@@ -22,14 +22,14 @@ abstract final class AppStrings {
   // Scanner
   static const String scanScreenTitle = 'Scan Business Card';
   static const String scanInstructions =
-      'Capture the front side (required). Add the back side if contact details continue on the reverse.';
+      'Use even light and keep the whole card in focus. Scan the front, then add the back if it has more details. Tap the preview to zoom.';
   static const String frontSideTitle = 'Front Side';
   static const String frontSideRequired = 'Required';
   static const String backSideTitle = 'Back Side';
   static const String backSideOptional = 'Optional';
   static const String tapToScanFront = 'Tap to scan front';
   static const String tapToScanBack = 'Tap to scan back (optional)';
-  static const String autoCropHint = 'Auto edge-detect & crop';
+  static const String autoCropHint = 'Auto-crop, camera, or gallery';
   static const String retake = 'Retake';
   static const String remove = 'Remove';
   static const String captured = 'Captured';
@@ -41,9 +41,9 @@ abstract final class AppStrings {
       'Please scan the front side of the business card first.';
   static const String scanCancelledMessage = 'Scan cancelled.';
   static const String scanFailedMessage =
-      'Unable to launch document scanner. Check camera permissions.';
+      'Capture failed. Check camera access, or tap the card again and choose Camera or Gallery.';
   static const String ocrFailedMessage =
-      'Could not extract text from the scanned image. Please try again.';
+      'Could not read the image. Retake or choose a clear JPG/PNG. Remove the back side if its image is missing.';
   static const String noTextDetectedMessage =
       'No readable text detected on the card. You can still enter details manually.';
 

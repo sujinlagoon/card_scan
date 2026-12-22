@@ -1,0 +1,109 @@
+﻿{
+    "updateId":  "CardVault-Phase001",
+    "projectRoot":  "D:\\Projects\\card_scanner",
+    "createdAt":  "2026-12-22T08:42:13.0175737+05:30",
+    "entries":  [
+                    {
+                        "path":  "README.md",
+                        "action":  "UPDATE",
+                        "previousSha256":  "cf026c8ecb08a5ef667df6aa4eab5f5bc6c1b8d30f0cc3d9e0d4e513303efcd6",
+                        "installedSha256":  "1dd2ebc9f67cdb3a5421c3b608a1ac66c491536bf04ac443c304809a2eda5012"
+                    },
+                    {
+                        "path":  "ios/Flutter/Debug.xcconfig",
+                        "action":  "UPDATE",
+                        "previousSha256":  "c0d1da54718e75f2028962b689258ecc741abf7cdaed50483aa5225264d0a7d7",
+                        "installedSha256":  "690b8a8b1ae15ddd29b241429963e971bbc6720ab22f154cf8cf6b085b6d4925"
+                    },
+                    {
+                        "path":  "ios/Flutter/Release.xcconfig",
+                        "action":  "UPDATE",
+                        "previousSha256":  "c0d1da54718e75f2028962b689258ecc741abf7cdaed50483aa5225264d0a7d7",
+                        "installedSha256":  "75abb819a9de1e0e41c835e7307bc64a506cac25a9a5c0b0d8253fa1c3d5d422"
+                    },
+                    {
+                        "path":  "ios/Podfile",
+                        "action":  "ADD",
+                        "previousSha256":  null,
+                        "installedSha256":  "68c5d549c3b9a130059399d85bfc1b75d2c247af9fbe2404e8e86f867c238ef6"
+                    },
+                    {
+                        "path":  "ios/Runner.xcodeproj/project.pbxproj",
+                        "action":  "UPDATE",
+                        "previousSha256":  "4e51ddb714b92979a5d44f2c2b2e3c4b1a158e2adac8f034e329450acb1ad30e",
+                        "installedSha256":  "39fd44c1b8d83570e3633de4574912952ececd66d5a8fab46e61b00fefe5f366"
+                    },
+                    {
+                        "path":  "lib/controllers/scanner_controller.dart",
+                        "action":  "UPDATE",
+                        "previousSha256":  "60238d010091745e783deee0cf3f126f21dfb30d3f0f76d45ab1fc50c91aea87",
+                        "installedSha256":  "6a3d9b2e95c14b6e3b244fa4f57f036ba19229ebf1d418c4b38cbfb41e25bbfa"
+                    },
+                    {
+                        "path":  "lib/core/constants/app_strings.dart",
+                        "action":  "UPDATE",
+                        "previousSha256":  "eafba4432593a7eec34b0888256129ac57a36b1ee8b6ae14b3a4a35ee988fe96",
+                        "installedSha256":  "f20ce20ba8746f2ed2e773fa7dac171fe2f2a1472308ea4a0d5865ca33d82d63"
+                    },
+                    {
+                        "path":  "lib/core/services/business_card_parser.dart",
+                        "action":  "ADD",
+                        "previousSha256":  null,
+                        "installedSha256":  "49d44ea02c6dafc11d30cc7bfad90041965e0424db8bf7b18565970f90232578"
+                    },
+                    {
+                        "path":  "lib/core/services/card_image_preprocessor.dart",
+                        "action":  "ADD",
+                        "previousSha256":  null,
+                        "installedSha256":  "6b08a36f1693d594f76f0ad07e4f5324bf4f5abac2f6d4eca364380eef3b3bc3"
+                    },
+                    {
+                        "path":  "lib/core/services/ocr_service.dart",
+                        "action":  "UPDATE",
+                        "previousSha256":  "0cdab49bacc7a0d3ce2e3a15d4565984129c161172b0722946891c0fc278130b",
+                        "installedSha256":  "e1b9cb6883e50d4bbb9f93ad2180fd0057e6ab0669dd68496ec5d2649120e7a6"
+                    },
+                    {
+                        "path":  "lib/screens/details/card_details_screen.dart",
+                        "action":  "UPDATE",
+                        "previousSha256":  "2fdb0d9d0337b80cd891be0e11dc60e65f72714e0aece292fd71edafe79df2cd",
+                        "installedSha256":  "3974efa0117fd99fb5eace8b927d4d7bfd672d3a63e05b284bce97aef2cca4cf"
+                    },
+                    {
+                        "path":  "lib/screens/scanner/scan_card_screen.dart",
+                        "action":  "UPDATE",
+                        "previousSha256":  "a0ab08c184432e670d41e45535f354a93c3ebd50370eef80368b12bde162585b",
+                        "installedSha256":  "50158cfb59e58485cb77b29e1a71317a1a1fe741a39bfd4d49a88472c4dac69f"
+                    },
+                    {
+                        "path":  "lib/screens/scanner/widgets/card_side_tile.dart",
+                        "action":  "UPDATE",
+                        "previousSha256":  "fa02e593d55849274769a9a0496482ff4e53bcd8934797341c43db393bf499a9",
+                        "installedSha256":  "ee3e0faea8f72adfa4f5f4311cccc4567cacd3a19a2ca0455d2114e08bec4682"
+                    },
+                    {
+                        "path":  "lib/screens/scanner/widgets/scan_bottom_bar.dart",
+                        "action":  "UPDATE",
+                        "previousSha256":  "a4663883131e9df26650e52ab98f4cc5cc488f9b746d4d2c3d3d09ab194c5af9",
+                        "installedSha256":  "0c4449d2b3ee413015c8d83654b8329026d2df4abe73a861015046a233da2a8f"
+                    },
+                    {
+                        "path":  "pubspec.yaml",
+                        "action":  "UPDATE",
+                        "previousSha256":  "8c9312424a5ae846a2e70367c4fa2525e9058ca75b536ffc330e2c4035f950c3",
+                        "installedSha256":  "9654160959d698878a69558b6450a95f42aa63647d4a760a7f9e93930d6482b4"
+                    },
+                    {
+                        "path":  "test/business_card_parser_test.dart",
+                        "action":  "ADD",
+                        "previousSha256":  null,
+                        "installedSha256":  "316661c861a2f9375e40904cf00dd4fd74deed455dbb7b8ced98970787cd4cac"
+                    },
+                    {
+                        "path":  "test/card_image_preprocessor_test.dart",
+                        "action":  "ADD",
+                        "previousSha256":  null,
+                        "installedSha256":  "a87d72dd1ab4586a83c71eb14a639b7537817ed0834a86b180fc888e76b80e0b"
+                    }
+                ]
+}
